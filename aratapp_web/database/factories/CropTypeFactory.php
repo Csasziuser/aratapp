@@ -1,0 +1,25 @@
+<?php
+
+namespace Database\Factories;
+
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\CropType>
+ */
+class CropTypeFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'name'        => $this->faker->randomElement(['Búza', 'Kukorica', 'Napraforgó', 'Repce']),
+            'variety'     => $this->faker->optional()->randomElement(['Őszi', 'Tavaszi', null]),
+            'description' => $this->faker->optional()->sentence(),
+        ];
+    }
+}
